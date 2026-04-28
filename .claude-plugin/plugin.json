@@ -1,0 +1,12 @@
+{
+  "name": "geopol-sim",
+  "version": "1.0.0",
+  "description": "Thin orchestrator for geopolitical forecasting simulations. Scaffolds, runs, bundles, and grades simulations from multiple decoupled upstream templates (lean LLM-council and snowglobe-style actor-simulation variants).",
+  "author": {
+    "name": "Daniel Rosehill",
+    "url": "https://github.com/danielrosehill"
+  },
+  "repository": "https://github.com/danielrosehill/Geopol-Sim-Plugin",
+  "license": "MIT",
+  "keywords": ["forecasting", "geopolitics", "simulation", "llm-council", "snowglobe"]
+}

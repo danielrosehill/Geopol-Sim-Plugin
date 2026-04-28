@@ -1,0 +1,36 @@
+{
+  "templates": [
+    {
+      "id": "geopol-council",
+      "name": "Geopol Forecast Council",
+      "repo": "https://github.com/danielrosehill/Geopol-Forecast-Council",
+      "default_branch": "master",
+      "description": "Lean 5-LLM forecasting panel. Council_Head produces a SITREP, lineage-diverse panel (GLM, DeepSeek, Gemini, Claude, Kimi by default) returns three predictions per horizon, Report_Author synthesises. No actor simulation.",
+      "tradeoff": "CHEAP and FAST. Each run is a few model calls. Best for short-horizon (24h / 1w / 1m) forecasts on fast-moving situations. Skips actor simulation — does not model how individual actors would respond over time.",
+      "run_command": "python -m forecast",
+      "resume_command": "python -m forecast --resume-latest",
+      "install_commands": ["pip install -e ."],
+      "env_vars": ["OPENROUTER_API_KEY", "TAVILY_API_KEY"],
+      "reports_dir": "reports",
+      "actors_path": null,
+      "supports_actor_edit": false,
+      "council_members_flag": "--council-members"
+    },
+    {
+      "id": "geopol-forecaster",
+      "name": "Geopol Forecaster (Snowglobe-style)",
+      "repo": "https://github.com/danielrosehill/Geopol-Forecaster",
+      "default_branch": "main",
+      "description": "Two-stage pipeline: Stage A simulates ~40 actors over 4 timesteps with a referee narrating world state between turns (snowglobe-inspired). Stage B runs a 6-lens analytical council (neutral, pessimistic, optimistic, blindsides, probabilistic, historical) using Karpathy's 3-stage protocol.",
+      "tradeoff": "EXPENSIVE and THOROUGH. Hundreds of model calls per run (40 actors x 4 turns + 6 lenses x 3 stages). Best for longer horizons, counterfactuals, or when you need to see how individual actors would plausibly respond over time. Per-actor persona briefs are editable.",
+      "run_command": "uv run geopol forecast",
+      "resume_command": "uv run geopol forecast --resume-latest",
+      "install_commands": ["uv sync"],
+      "env_vars": ["OPENROUTER_API_KEY", "TAVILY_API_KEY"],
+      "reports_dir": "reports",
+      "actors_path": "geopol/actors",
+      "supports_actor_edit": true,
+      "council_members_flag": null
+    }
+  ]
+}
